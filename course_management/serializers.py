@@ -1,9 +1,11 @@
 from rest_framework import serializers
+from django.db.models import Sum
 
 from course_management.models import Course
 
 from module_management.models import Module
 from module_management.serializers import ModuleSerializer
+from lesson_management.models import Lesson
 
 class CourseSerializer(serializers.ModelSerializer):
 
@@ -13,6 +15,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
     module= serializers.SerializerMethodField(read_only=True) # to add a field which is not present in course model
 
+    course_duration=serializers.SerializerMethodField(read_only=True)
 
     class Meta:
          model=Course
@@ -31,4 +34,10 @@ class CourseSerializer(serializers.ModelSerializer):
 
          return serializer_instance.data
 
+    def get_course_duration(self,obj):
+
+        return Lesson.objects.filter(module__course=obj).values("duration").aggregate(total=Sum("duration")).get("total",0)
+           
+           # module__course --> goes to Lesson model, take the Module model and go to Module model
+           # and take tha Course model and match it with obj(Course)
          

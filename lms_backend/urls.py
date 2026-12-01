@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from accounts.views import TrainerSignUpView,TrainerRetreiveUpdateView
+from accounts.views import TrainerSignUpView,TrainerRetreiveUpdateView,StudentSignUpView,StudentRetreiveUpdateView
 
 from course_management.views import CourseCreateListView,CourseRetreiveUpdateDeleteView
 
@@ -32,7 +32,11 @@ urlpatterns = [
 
     #accounts
     path('trainer/signup/',TrainerSignUpView.as_view()),
+    path('student/signup/',StudentSignUpView.as_view()),
+
+
     path('trainer/profile/',TrainerRetreiveUpdateView.as_view()),
+    path('student/profile/',StudentRetreiveUpdateView.as_view()),
 
     # token
     path('token/',ObtainAuthToken.as_view()),

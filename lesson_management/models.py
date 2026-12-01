@@ -34,7 +34,7 @@ class Lesson(models.Model):
 
     def save(self,*args,**kwargs):
 
-        if not self.id:   # if no id, meaning creating, only then add or incremnet id
+        if not self.id:   # if no id, meaning creating, only then add or increment id
 
               lesson_object= Lesson.objects.filter(module=self.module).last()
 
