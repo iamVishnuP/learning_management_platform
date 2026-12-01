@@ -25,6 +25,10 @@ from module_management.views import ModuleCreateView,ModuleRetreiveUpdateDeleteV
 
 from lesson_management.views import LessonCreateView,LessonRetreiveUpdateDeleteView
 
+from enrollment_management.views import EnrollmentListView,EnrollmentCreateView
+
+from review_management.views import ReviewListView,ReviewCreateView,ReviewRetrieveUpdateDeleteView
+
 from rest_framework.authtoken.views import ObtainAuthToken
 
 urlpatterns = [
@@ -53,6 +57,17 @@ urlpatterns = [
 
     path('modules/<int:pk>/lessons/',LessonCreateView.as_view()),
     path('lessons/<int:pk>/',LessonRetreiveUpdateDeleteView.as_view()),
+
+
+    #enrollment
+    path('enrollments/',EnrollmentListView.as_view()),
+    path('course/<int:pk>/enrollment/',EnrollmentCreateView.as_view()),
+
+    #review
+    path('reviews/',ReviewListView.as_view()),
+    path('course/<int:pk>/review/',ReviewCreateView.as_view()),
+    path('review/<int:pk>/',ReviewRetrieveUpdateDeleteView.as_view()),
+
 
 
 

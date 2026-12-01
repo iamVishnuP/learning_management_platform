@@ -6,6 +6,8 @@ from course_management.models import Course
 from module_management.models import Module
 from module_management.serializers import ModuleSerializer
 from lesson_management.models import Lesson
+from review_management.models import Review
+from review_management.serializers import ReviewSerializer
 
 class CourseSerializer(serializers.ModelSerializer):
 
@@ -16,6 +18,8 @@ class CourseSerializer(serializers.ModelSerializer):
     module= serializers.SerializerMethodField(read_only=True) # to add a field which is not present in course model
 
     course_duration=serializers.SerializerMethodField(read_only=True)
+
+    course_review=serializers.SerializerMethodField(read_only=True)
 
     class Meta:
          model=Course
@@ -40,4 +44,11 @@ class CourseSerializer(serializers.ModelSerializer):
            
            # module__course --> goes to Lesson model, take the Module model and go to Module model
            # and take tha Course model and match it with obj(Course)
+
+   
+    def  get_course_review(self,obj):
+
+         qs= Review.objects.filter(course=obj)
+         serializer_instance=ReviewSerializer(qs,many=True)
+         return serializer_instance.data
          
