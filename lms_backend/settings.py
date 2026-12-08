@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'enrollment_management',
     'review_management',
     'corsheaders',
+    'task_management',
 
     
 

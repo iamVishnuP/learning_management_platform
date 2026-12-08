@@ -29,6 +29,8 @@ from enrollment_management.views import EnrollmentListView,EnrollmentCreateView
 
 from review_management.views import ReviewListView,ReviewCreateView,ReviewRetrieveUpdateDeleteView
 
+from task_management.views import TaskListCreateView,TaskRetrieveUpdateView
+
 from rest_framework.authtoken.views import ObtainAuthToken
 
 urlpatterns = [
@@ -67,6 +69,12 @@ urlpatterns = [
     path('reviews/',ReviewListView.as_view()),
     path('course/<int:pk>/review/',ReviewCreateView.as_view()),
     path('review/<int:pk>/',ReviewRetrieveUpdateDeleteView.as_view()),
+
+     #task
+
+    path('modules/<int:pk>/tasks/',TaskListCreateView.as_view()),
+    path('modules/<int:module_id>/tasks/<int:pk>/',TaskRetrieveUpdateView.as_view()),
+
 
 
 
